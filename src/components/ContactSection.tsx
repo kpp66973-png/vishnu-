@@ -1,6 +1,18 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { AlertCircle, CheckCircle2, Copy, ExternalLink, MapPin } from 'lucide-react';
-import { EXTERNAL_LINKS, PUJA_SERVICES } from '../data/pujaData';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Copy,
+  ExternalLink,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from 'lucide-react';
+import {
+  buildWhatsAppBookingUrl,
+  EXTERNAL_LINKS,
+  PUJA_SERVICES,
+} from '../data/pujaData';
 
 interface ContactSectionProps {
   selectedPujaId: string;
@@ -54,19 +66,9 @@ export function ContactSection({ selectedPujaId }: ContactSectionProps) {
     return nextErrors;
   };
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const validationErrors = validate();
-    setErrors(validationErrors);
-    if (Object.keys(validationErrors).length === 0) {
-      setSubmitted(true);
-      setCopied(false);
-    }
-  };
-
   const enquirySummary = [
     `Namaste Pandit Vishnu Shastri Ji,`,
-    `Puja Enquiry: ${selectedService.title} (${selectedService.hindiTitle})`,
+    `Puja Booking Enquiry: ${selectedService.title} (${selectedService.hindiTitle})`,
     `Devotee Name: ${fullName.trim()}`,
     `Contact: ${contactInfo.trim()}`,
     preferredDate ? `Preferred Date: ${preferredDate}` : null,
@@ -74,6 +76,26 @@ export function ContactSection({ selectedPujaId }: ContactSectionProps) {
   ]
     .filter(Boolean)
     .join('\n');
+
+  const whatsappUrl = buildWhatsAppBookingUrl(enquirySummary);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const validationErrors = validate();
+    setErrors(validationErrors);
+    if (Object.keys(validationErrors).length === 0) {
+      setSubmitted(true);
+      setCopied(false);
+
+      const link = document.createElement('a');
+      link.href = whatsappUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  };
 
   const handleCopySummary = async () => {
     try {
@@ -114,7 +136,29 @@ export function ContactSection({ selectedPujaId }: ContactSectionProps) {
                 </p>
               </div>
 
+              <div className="pt-4 border-t border-[#E5B552]/20 space-y-2">
+                <p className="text-xs font-medium text-[#F5D084]">WhatsApp &amp; Booking Contact</p>
+                <a
+                  href={`tel:+${EXTERNAL_LINKS.whatsappNumber}`}
+                  className="inline-flex items-center gap-2 text-lg font-display font-bold text-[#FFF6E5] hover:text-[#F5D084] transition-colors tabular-nums"
+                >
+                  <Phone className="w-4 h-4 text-[#E5B552]" aria-hidden="true" />
+                  <span>{EXTERNAL_LINKS.whatsappDisplay}</span>
+                </a>
+              </div>
+
               <div className="pt-4 border-t border-[#E5B552]/20 flex flex-col gap-3">
+                <a
+                  href={EXTERNAL_LINKS.whatsappBase}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-[#1D8A4E] text-[#FFFFFF] text-sm font-semibold rounded-md hover:bg-[#16733F] transition-colors duration-150 whitespace-nowrap"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Chat on WhatsApp</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                </a>
+
                 <a
                   href={EXTERNAL_LINKS.maps}
                   target="_blank"
@@ -149,11 +193,15 @@ export function ContactSection({ selectedPujaId }: ContactSectionProps) {
                   />
                   <div>
                     <h3 className="font-display text-2xl font-bold text-[#240E08]">
-                      Enquiry Summary Ready
+                      WhatsApp Booking Message Ready
                     </h3>
                     <p className="mt-1 text-sm text-[#4A3830]">
-                      Your puja details have been formatted below. Copy this summary for your
-                      visit or open the Google Maps location to reach Trimbakeshwar.
+                      Your booking message for{' '}
+                      <span className="font-semibold text-[#240E08] tabular-nums">
+                        {EXTERNAL_LINKS.whatsappDisplay}
+                      </span>{' '}
+                      is formatted below. If WhatsApp did not open automatically, click Send on
+                      WhatsApp below.
                     </p>
                   </div>
                 </div>
@@ -163,13 +211,23 @@ export function ContactSection({ selectedPujaId }: ContactSectionProps) {
                 </pre>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-[#1D8A4E] text-[#FFFFFF] text-sm font-semibold rounded-md hover:bg-[#16733F] transition-colors whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    <span>Send on WhatsApp ({EXTERNAL_LINKS.whatsappDisplay})</span>
+                  </a>
+
                   <button
                     type="button"
                     onClick={handleCopySummary}
                     className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-[#9E3B16] text-[#FAF7F2] text-sm font-semibold rounded-md hover:bg-[#822F10] transition-colors whitespace-nowrap"
                   >
                     <Copy className="w-4 h-4" aria-hidden="true" />
-                    <span>{copied ? 'Copied Summary' : 'Copy Enquiry Summary'}</span>
+                    <span>{copied ? 'Copied Summary' : 'Copy Summary'}</span>
                   </button>
 
                   <a
@@ -179,7 +237,7 @@ export function ContactSection({ selectedPujaId }: ContactSectionProps) {
                     className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 border border-[#D6C8B0] text-[#240E08] text-sm font-semibold rounded-md hover:bg-[#FAF7F2] transition-colors whitespace-nowrap"
                   >
                     <MapPin className="w-4 h-4 text-[#9E3B16]" aria-hidden="true" />
-                    <span>Open Google Maps</span>
+                    <span>Google Maps</span>
                   </a>
 
                   <button
@@ -317,13 +375,14 @@ export function ContactSection({ selectedPujaId }: ContactSectionProps) {
                 <div className="pt-1 flex flex-wrap items-center justify-between gap-4">
                   <button
                     type="submit"
-                    className="min-h-11 px-6 py-3 bg-[#9E3B16] text-[#FAF7F2] text-sm font-semibold rounded-md hover:bg-[#822F10] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E3B16]"
+                    className="inline-flex items-center justify-center gap-2 min-h-11 px-6 py-3 bg-[#1D8A4E] text-[#FFFFFF] text-sm font-semibold rounded-md hover:bg-[#16733F] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D8A4E]"
                   >
-                    Prepare Puja Enquiry
+                    <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Send Booking on WhatsApp</span>
                   </button>
 
-                  <span className="text-xs text-[#6B5449]">
-                    ॐ नमः शिवाय · Traditional Trimbakeshwar Vidhi
+                  <span className="text-xs text-[#6B5449] tabular-nums">
+                    WhatsApp: {EXTERNAL_LINKS.whatsappDisplay}
                   </span>
                 </div>
               </form>

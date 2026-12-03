@@ -38,6 +38,14 @@ export function Footer() {
             YouTube
           </a>
           <a
+            href={EXTERNAL_LINKS.whatsappBase}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#F5D084] transition-colors tabular-nums"
+          >
+            WhatsApp ({EXTERNAL_LINKS.whatsappDisplay})
+          </a>
+          <a
             href={EXTERNAL_LINKS.maps}
             target="_blank"
             rel="noopener noreferrer"

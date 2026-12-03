@@ -2,11 +2,18 @@ export const EXTERNAL_LINKS = {
   maps: 'https://maps.app.goo.gl/LkrdZAHBTinsamaC9?g_st=awb',
   youtube: 'https://youtu.be/QxqTyC11N-w?si=-O2NjS2CTaliTsVV',
   youtubeEmbed: 'https://www.youtube.com/embed/QxqTyC11N-w',
+  whatsappNumber: '919171029981',
+  whatsappDisplay: '+91 91710 29981',
+  whatsappBase: 'https://wa.me/919171029981',
 } as const;
+
+export function buildWhatsAppBookingUrl(message: string): string {
+  return `${EXTERNAL_LINKS.whatsappBase}?text=${encodeURIComponent(message)}`;
+}
 
 export const GENERATED_IMAGES = {
   heroTemple: '/src/assets/images/hero_trimbakeshwar_temple_1796292918891.jpg',
-  aboutRitual: '/src/assets/images/about_vedic_ritual_1796292920380.jpg',
+  aboutRitual: '/src/assets/images/regenerated_image_1796296791842.png',
   havanFire: '/src/assets/images/havan_sacred_fire_1796292919827.jpg',
 } as const;
 
