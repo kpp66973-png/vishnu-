@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, X } from 'lucide-react';
+import { ArrowUpRight, Check, MessageCircle, Phone, X } from 'lucide-react';
 import {
+  buildWhatsAppBookingUrl,
+  EXTERNAL_LINKS,
   GENERATED_IMAGES,
   PUJA_SERVICES,
   type PujaCategory,
@@ -274,21 +276,45 @@ export function ServicesSection({ onSelectPujaForEnquiry }: ServicesSectionProps
               </ul>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center justify-end gap-3">
-              <button
-                type="button"
-                onClick={() => setDetailPuja(null)}
-                className="min-h-10 px-4 py-2 text-sm font-medium text-[#4A3830] hover:text-[#240E08] rounded-md"
-              >
-                Close
-              </button>
-              <button
-                type="button"
-                onClick={() => handleBookFromModal(detailPuja.id)}
-                className="min-h-10 px-5 py-2.5 bg-[#9E3B16] text-[#FAF7F2] text-sm font-semibold rounded-md hover:bg-[#822F10] transition-colors whitespace-nowrap shrink-0"
-              >
-                Enquire for {detailPuja.title}
-              </button>
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={`tel:+${EXTERNAL_LINKS.whatsappNumber}`}
+                  className="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 bg-[#240E08] text-[#F5D084] text-xs sm:text-sm font-semibold rounded-md hover:bg-[#35140D] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Phone className="w-4 h-4" aria-hidden="true" />
+                  <span>Call</span>
+                </a>
+
+                <a
+                  href={buildWhatsAppBookingUrl(
+                    `Namaste Pandit Vishnu Shastri Ji, I want to enquire about ${detailPuja.title} (${detailPuja.hindiTitle}) at Trimbakeshwar.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 bg-[#1D8A4E] text-[#FFFFFF] text-xs sm:text-sm font-semibold rounded-md hover:bg-[#16733F] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setDetailPuja(null)}
+                  className="min-h-10 px-4 py-2 text-sm font-medium text-[#4A3830] hover:text-[#240E08] rounded-md"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleBookFromModal(detailPuja.id)}
+                  className="min-h-10 px-5 py-2.5 bg-[#9E3B16] text-[#FAF7F2] text-sm font-semibold rounded-md hover:bg-[#822F10] transition-colors whitespace-nowrap shrink-0"
+                >
+                  Book This Puja
+                </button>
+              </div>
             </div>
           </div>
         </div>

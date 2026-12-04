@@ -1,4 +1,4 @@
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { EXTERNAL_LINKS, GENERATED_IMAGES } from '../data/pujaData';
 import { ResilientImage } from './ResilientImage';
 
@@ -44,7 +44,7 @@ export function Hero() {
             Trimbakeshwar, Maharashtra. पूजा-पाठ एवं वैदिक अनुष्ठान के लिए संपर्क करें।
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#services"
               className="inline-flex items-center justify-center gap-2 min-h-11 px-6 py-3 bg-[#E5B552] text-[#240E08] font-semibold text-sm rounded-md hover:bg-[#F0C86E] transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF7F2]"
@@ -54,13 +54,33 @@ export function Hero() {
             </a>
 
             <a
+              href={`tel:+${EXTERNAL_LINKS.whatsappNumber}`}
+              className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-3 border border-[#E5B552]/70 text-[#FAF7F2] font-semibold text-sm rounded-md hover:bg-white/10 transition-colors duration-150 whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B552]"
+            >
+              <Phone className="w-4 h-4 text-[#F5D084]" aria-hidden="true" />
+              <span>Call {EXTERNAL_LINKS.whatsappDisplay}</span>
+            </a>
+
+            <a
+              href={EXTERNAL_LINKS.whatsappBase}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-3 bg-[#1D8A4E] text-[#FFFFFF] font-semibold text-sm rounded-md hover:bg-[#16733F] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF7F2]"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
+
+          <div className="mt-4">
+            <a
               href={EXTERNAL_LINKS.maps}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-11 px-6 py-3 border border-[#E5B552]/70 text-[#FAF7F2] font-medium text-sm rounded-md hover:bg-white/10 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B552]"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#E3D3BD] hover:text-[#F5D084] underline-offset-4 hover:underline transition-colors"
             >
               <MapPin className="w-4 h-4 text-[#F5D084]" aria-hidden="true" />
-              <span>View Temple Location</span>
+              <span>View Trimbakeshwar Temple Location on Google Maps</span>
             </a>
           </div>
         </div>

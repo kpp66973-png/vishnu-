@@ -148,16 +148,25 @@ export function ContactSection({ selectedPujaId }: ContactSectionProps) {
               </div>
 
               <div className="pt-4 border-t border-[#E5B552]/20 flex flex-col gap-3">
-                <a
-                  href={EXTERNAL_LINKS.whatsappBase}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-[#1D8A4E] text-[#FFFFFF] text-sm font-semibold rounded-md hover:bg-[#16733F] transition-colors duration-150 whitespace-nowrap"
-                >
-                  <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Chat on WhatsApp</span>
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                </a>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <a
+                    href={`tel:+${EXTERNAL_LINKS.whatsappNumber}`}
+                    className="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 bg-[#9E3B16] text-[#FAF7F2] text-sm font-semibold rounded-md hover:bg-[#822F10] transition-colors duration-150 whitespace-nowrap"
+                  >
+                    <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Call Now</span>
+                  </a>
+
+                  <a
+                    href={EXTERNAL_LINKS.whatsappBase}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 bg-[#1D8A4E] text-[#FFFFFF] text-sm font-semibold rounded-md hover:bg-[#16733F] transition-colors duration-150 whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
 
                 <a
                   href={EXTERNAL_LINKS.maps}
@@ -218,7 +227,15 @@ export function ContactSection({ selectedPujaId }: ContactSectionProps) {
                     className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-[#1D8A4E] text-[#FFFFFF] text-sm font-semibold rounded-md hover:bg-[#16733F] transition-colors whitespace-nowrap"
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                    <span>Send on WhatsApp ({EXTERNAL_LINKS.whatsappDisplay})</span>
+                    <span>Send on WhatsApp</span>
+                  </a>
+
+                  <a
+                    href={`tel:+${EXTERNAL_LINKS.whatsappNumber}`}
+                    className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-[#240E08] text-[#F5D084] text-sm font-semibold rounded-md hover:bg-[#35140D] transition-colors whitespace-nowrap tabular-nums"
+                  >
+                    <Phone className="w-4 h-4" aria-hidden="true" />
+                    <span>Call {EXTERNAL_LINKS.whatsappDisplay}</span>
                   </a>
 
                   <button

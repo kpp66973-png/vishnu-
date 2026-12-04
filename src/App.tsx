@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
+import { FloatingContactActions } from './components/FloatingContactActions';
 import { Footer } from './components/Footer';
 import { GallerySection } from './components/GallerySection';
 import { Header } from './components/Header';
@@ -34,6 +35,7 @@ export default function App() {
         <ContactSection selectedPujaId={selectedPujaId} />
       </main>
       <Footer />
+      <FloatingContactActions />
     </div>
   );
 }
