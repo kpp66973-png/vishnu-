@@ -83,7 +83,7 @@ export function Hero() {
             <span>Trimbakeshwar, Maharashtra</span>
           </p>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.12] tracking-tight text-[#FFF6E5] text-balance">
+          <h1 className="font-sans text-4xl sm:text-5xl lg:text-[54px] font-semibold leading-[1.15] tracking-tight text-[#FFF6E5] text-balance">
             Trimbakeshwar Pandit Vishnu Shastri
           </h1>
 
