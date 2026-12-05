@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Phone } from 'lucide-react';
 import { EXTERNAL_LINKS } from '../data/pujaData';
 
 export function VideoAndFaqSection() {
@@ -11,23 +11,33 @@ export function VideoAndFaqSection() {
               Watch Our Video · दर्शन एवं पूजा जानकारी
             </p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#FFF6E5] text-balance">
-              Trimbakeshwar Puja &amp; Darshan
+              Trimbakeshwar Puja Booking &amp; Call
             </h2>
             <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#E3D3BD]">
-              Watch our YouTube video to learn more about Trimbakeshwar rituals and temple
-              surroundings.
+              Watch our YouTube video to learn more about Trimbakeshwar rituals and call directly
+              for puja booking.
             </p>
           </div>
 
-          <a
-            href={EXTERNAL_LINKS.youtube}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-[#E5B552] text-[#240E08] text-sm font-semibold rounded-md hover:bg-[#F0C86E] transition-colors duration-150 self-start md:self-auto whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF7F2]"
-          >
-            <span>Watch on YouTube</span>
-            <ExternalLink className="w-4 h-4" aria-hidden="true" />
-          </a>
+          <div className="flex flex-wrap items-center gap-3 self-start md:self-auto shrink-0">
+            <a
+              href={`tel:+${EXTERNAL_LINKS.whatsappNumber}`}
+              className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 border border-[#E5B552]/70 text-[#FAF7F2] text-sm font-semibold rounded-md hover:bg-white/10 transition-colors duration-150 whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B552]"
+            >
+              <Phone className="w-4 h-4 text-[#F5D084]" aria-hidden="true" />
+              <span>Call {EXTERNAL_LINKS.whatsappDisplay}</span>
+            </a>
+
+            <a
+              href={EXTERNAL_LINKS.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 bg-[#E5B552] text-[#240E08] text-sm font-semibold rounded-md hover:bg-[#F0C86E] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF7F2]"
+            >
+              <span>Watch on YouTube</span>
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div className="aspect-video w-full rounded-xl overflow-hidden border border-[#E5B552]/40 bg-[#140704]">

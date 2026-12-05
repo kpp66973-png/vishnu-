@@ -41,6 +41,10 @@ export function GallerySection() {
       className="bg-[#FAF7F2] py-14 lg:py-20 border-b border-[#E5DCCB]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <h2 className="mb-8 text-3xl sm:text-4xl font-bold text-[#240E08] text-balance">
+          Trimbakeshwar Puja Gallery
+        </h2>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {GALLERY_PHOTOS.map((photo, index) => {
             const isHeroTile = index === 0;
