@@ -27,7 +27,7 @@ export function ContactSection({ selectedPujaId }: ContactSectionProps) {
           </p>
 
           <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#FFF6E5] text-balance">
-            Booking on WhatsApp
+            Booking Call and WhatsApp
           </h2>
 
           <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#E3D3BD] max-w-xl mx-auto">
