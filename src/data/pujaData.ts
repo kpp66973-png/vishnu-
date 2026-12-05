@@ -17,6 +17,34 @@ export const GENERATED_IMAGES = {
   havanFire: '/src/assets/images/havan_sacred_fire_1796292919827.jpg',
 } as const;
 
+export interface HeroSlide {
+  src: string;
+  alt: string;
+  label: string;
+  objectPosition: string;
+}
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    src: '/assets/aistudio/image_815c4c90.png',
+    alt: 'Shri Trimbakeshwar Jyotirlinga Temple exterior with carved black stone shikhara and Trishul Stambha',
+    label: 'Trimbakeshwar Temple',
+    objectPosition: 'object-[center_45%]',
+  },
+  {
+    src: '/assets/aistudio/image_df38914f.png',
+    alt: 'Sacred Trimbakeshwar Jyotirlinga adorned with rudraksha, marigold garlands, bilva leaves, and brass lamps during puja',
+    label: 'Jyotirlinga Darshan',
+    objectPosition: 'object-[center_42%]',
+  },
+  {
+    src: '/assets/aistudio/image_4be3ec89.png',
+    alt: 'Traditional Vedic puja mandap with Om Namah Shivaya wall inscription, framed deities, brass idols, and marigold offerings',
+    label: 'Vedic Puja Mandap',
+    objectPosition: 'object-center',
+  },
+];
+
 export type PujaCategory = 'all' | 'dosh' | 'pitru' | 'abhishek';
 
 export interface PujaService {
@@ -52,11 +80,33 @@ export const PUJA_SERVICES: PujaService[] = [
       'Rahu, Ketu, and Nag Devata mantra jaap with Havan',
       'Kushavarta Tirtha Snan guidance and final Aarti',
     ],
+    image: '/assets/aistudio/image_64f0e4ef.png',
+    imageAlt: 'Kaal Sarp Dosh Puja altar decorated with copper kalash, marigold garlands, white blossoms, and framed deities at Trimbakeshwar',
     featured: true,
   },
   {
-    id: 'narayan-nagbali',
+    id: 'pitru-dosh',
     number: '02',
+    title: 'Pitru Dosh Puja',
+    hindiTitle: 'पितृ दोष पूजा',
+    category: 'pitru',
+    categoryLabel: 'Pitru & Shraddha',
+    summary:
+      'Vedic Pitru Dosh Nivaran puja performed to seek ancestral peace, harmony, and blessings for the family.',
+    ritualFocus:
+      'Conducted with traditional Tarpan, Pind Daan, Brahma-Vishnu-Mahesh invocation, and sacred Pitru Shanti mantras.',
+    vidhiNotes: [
+      'Devotee Sankalp with family gotra and ancestral lineage',
+      'Ganesh Pujan, Kalash Sthapana, and Pitru invocation',
+      'Traditional Tarpan, Pind Daan, and Vedic mantra recitation',
+      'Concluding Shanti Havan, Aarti, and daan guidance',
+    ],
+    image: '/assets/aistudio/image_dd0eefc1.png',
+    imageAlt: 'Pitru Dosh Puja mandap setup with five copper kalash vessels, flowers, grains, and ritual offerings',
+  },
+  {
+    id: 'narayan-nagbali',
+    number: '03',
     title: 'Narayan Nagbali Puja',
     hindiTitle: 'नारायण नागबलि पूजा',
     category: 'pitru',
@@ -71,46 +121,28 @@ export const PUJA_SERVICES: PujaService[] = [
       'Nagbali worship and traditional offerings',
       'Concluding Tarpan, Havan, and Brahmin Bhojan guidance',
     ],
-    image: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_3.57.33_PM_d66676ef.jpeg',
-    imageAlt: 'Devotees performing Narayan Nagbali Puja with copper kalash vessels and Vedic mandalas at Trimbakeshwar',
+    image: '/assets/aistudio/image_03bd1fbf.png',
+    imageAlt: 'Pandit Vishnu Shastri guiding devotees dressed in white during Narayan Nagbali Puja at Trimbakeshwar',
   },
   {
-    id: 'tripindi-shraddha',
-    number: '03',
-    title: 'Tripindi Shraddha',
-    hindiTitle: 'त्रिपिंडी श्राद्ध',
-    category: 'pitru',
-    categoryLabel: 'Pitru & Shraddha',
-    summary:
-      'Vedic Shraddha rituals performed with traditional procedures to offer prayers for departed ancestors.',
-    ritualFocus:
-      'Dedicated Pitru worship invoking Brahma, Vishnu, and Mahesh with traditional pind offerings.',
-    vidhiNotes: [
-      'Devotee Sankalp with ancestral lineage details',
-      'Kushavarta Tirtha rituals and Brahma-Vishnu-Mahesh pujan',
-      'Three-pind Shraddha offerings and Tarpan vidhi',
-      'Closing prayers and blessings',
-    ],
-    image: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_3.57.23_PM_ada30dee.jpeg',
-    imageAlt: 'Three sacred Pind offerings placed on betel leaves with black sesame and white flowers for Tripindi Shraddha',
-  },
-  {
-    id: 'rudrabhishek',
+    id: 'mahamrityunjay-jaap',
     number: '04',
-    title: 'Rudrabhishek',
-    hindiTitle: 'रुद्राभिषेक',
+    title: 'Mahamrityunjay Jaap',
+    hindiTitle: 'महामृत्युंजय जाप',
     category: 'abhishek',
-    categoryLabel: 'Abhishek & Jaap',
+    categoryLabel: 'Jaap & Graha',
     summary:
-      'Traditional Lord Shiva Abhishek accompanied by continuous Vedic Rudra mantras.',
+      'Sacred Vedic Mahamrityunjay Mantra Anushthan performed for health, longevity, and spiritual protection.',
     ritualFocus:
-      'Sacred Panchamrit and holy water Abhishek offered to Lord Shiva with Rudrashtadhyayi chanting.',
+      'Dedicated chanting of the Tryambakam Mahamrityunjay Mantra with Shiva Abhishek, Bilva offerings, and Dashansh Havan.',
     vidhiNotes: [
-      'Ganesh and Gauri-Shankar Pujan with Sankalp',
-      'Panchamrit, milk, and sacred water Abhishek',
-      'Rudrashtadhyayi mantra recitation and Bilva Patra archana',
-      'Shiva Aarti and Prasad distribution',
+      'Sankalp with devotee name, gotra, and mantra jaap count',
+      'Ganesh, Kalash, and Lord Shiva Rudra Pujan',
+      'Continuous Vedic Mahamrityunjay Mantra Jaap Anushthan',
+      'Dashansh Havan, Purnahuti, and concluding Shiva Aarti',
     ],
+    image: '/assets/aistudio/image_f0605cc7.png',
+    imageAlt: 'Traditional Mahamrityunjay Puja altar at Trimbakeshwar with Shiva Parivar frame, copper kalash, marigold garlands, and ritual offerings',
   },
   {
     id: 'mangal-dosh',
@@ -129,14 +161,56 @@ export const PUJA_SERVICES: PujaService[] = [
       'Sacred Havan offerings with traditional samagri',
       'Completion Aarti and blessings',
     ],
+    image: '/assets/aistudio/image_edd0c5c9.png',
+    imageAlt: 'Devotees performing Mangal Dosh Puja with copper kalash vessels, lit brass diya, and sacred red and yellow mandalas',
+  },
+  {
+    id: 'rahu-ketu-shani',
+    number: '06',
+    title: 'Rahu Ketu & Shani Puja',
+    hindiTitle: 'राहु केतु एवं शनि पूजा',
+    category: 'dosh',
+    categoryLabel: 'Dosh Shanti',
+    summary:
+      'Traditional Rahu, Ketu, and Shani Dosh Shanti puja performed with Vedic mantras and graha offerings.',
+    ritualFocus:
+      'Pacifying planetary afflictions of Rahu, Ketu, and Shani Dev through mandala sthapana, mantra jaap, and havan.',
+    vidhiNotes: [
+      'Sankalp with devotee name, gotra, and janma details',
+      'Ganesh Pujan and Rahu-Ketu-Shani Mandala Sthapana',
+      'Vedic Graha Shanti mantra jaap and traditional til/oil offerings',
+      'Shanti Havan, Purnahuti, and final Aarti',
+    ],
+    image: '/assets/aistudio/image_f68f633f.png',
+    imageAlt: 'Engraved silver Rahu-Ketu plates and Nag idols arranged inside yellow marigolds, rose petals, and white blossoms',
+  },
+  {
+    id: 'tripindi-puja',
+    number: '07',
+    title: 'Tripindi Puja',
+    hindiTitle: 'त्रिपिंडी पूजा',
+    category: 'pitru',
+    categoryLabel: 'Pitru & Shraddha',
+    summary:
+      'Vedic Tripindi Shraddha rituals performed with traditional procedures to offer prayers for departed ancestors.',
+    ritualFocus:
+      'Dedicated Pitru worship invoking Brahma, Vishnu, and Mahesh with traditional three-pind offerings.',
+    vidhiNotes: [
+      'Devotee Sankalp with ancestral lineage details',
+      'Kushavarta Tirtha rituals and Brahma-Vishnu-Mahesh pujan',
+      'Three-pind Shraddha offerings and Tarpan vidhi',
+      'Closing prayers and blessings',
+    ],
+    image: '/assets/aistudio/image_fb6c8b3a.png',
+    imageAlt: 'Three sacred Pind offerings placed on betel leaves with black sesame and white flowers for Tripindi Puja',
   },
   {
     id: 'navgraha-shanti',
-    number: '06',
+    number: '08',
     title: 'Navgraha Shanti',
     hindiTitle: 'नवग्रह शांति',
     category: 'abhishek',
-    categoryLabel: 'Abhishek & Jaap',
+    categoryLabel: 'Jaap & Graha',
     summary:
       'Navgraha worship and traditional Vedic Shanti rituals for planetary harmony and peace.',
     ritualFocus:
@@ -147,26 +221,8 @@ export const PUJA_SERVICES: PujaService[] = [
       'Vedic Navgraha mantra jaap and nine-wood Havan',
       'Purnahuti and final Aarti',
     ],
-  },
-  {
-    id: 'mahamrityunjay-jaap',
-    number: '07',
-    title: 'Mahamrityunjay Jaap Puja',
-    hindiTitle: 'महामृत्युंजय जाप पूजा',
-    category: 'abhishek',
-    categoryLabel: 'Abhishek & Jaap',
-    summary:
-      'Sacred Vedic Mahamrityunjay Mantra Anushthan performed for health, longevity, and spiritual protection.',
-    ritualFocus:
-      'Dedicated chanting of the Tryambakam Mahamrityunjay Mantra with Shiva Abhishek, Bilva offerings, and Dashansh Havan.',
-    vidhiNotes: [
-      'Sankalp with devotee name, gotra, and mantra jaap count',
-      'Ganesh, Kalash, and Lord Shiva Rudra Pujan',
-      'Continuous Vedic Mahamrityunjay Mantra Jaap Anushthan',
-      'Dashansh Havan, Purnahuti, and concluding Shiva Aarti',
-    ],
-    image: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_3.57.23_PM__1__e6202eac.jpeg',
-    imageAlt: 'Traditional Mahamrityunjay Puja altar at Trimbakeshwar with Shiva Parivar frame, copper kalash, marigold garlands, and ritual offerings',
+    image: '/assets/aistudio/image_95cb16d7.png',
+    imageAlt: 'Nine traditional brass Navgraha planetary deity idols arranged on marigold petals in a puja thali',
   },
 ];
 
@@ -232,7 +288,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'pujas',
     question: 'Which pujas can be performed here?',
     answer:
-      'Kaal Sarp Dosh Puja, Narayan Nagbali, Tripindi Shraddha, Rudrabhishek, Mangal Dosh Puja, Navgraha Shanti, and other traditional Vedic ceremonies.',
+      'Kaal Sarp Dosh Puja, Pitru Dosh Puja, Narayan Nagbali Puja, Mahamrityunjay Jaap, Mangal Dosh Puja, Rahu Ketu & Shani Puja, Tripindi Puja, and Navgraha Shanti.',
   },
   {
     id: 'booking',
@@ -248,108 +304,46 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
-export type GalleryCategory = 'all' | 'temple' | 'ceremony' | 'offerings';
-
 export interface GalleryPhoto {
   id: string;
   src: string;
-  title: string;
-  category: Exclude<GalleryCategory, 'all'>;
-  categoryLabel: string;
-  caption: string;
   alt: string;
 }
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
-    id: 'temple-uttar-mahadwar',
-    src: '/assets/aistudio/20261124_164650.jpg_3945dab6.jpeg',
-    title: 'Shri Trimbakeshwar Mandir Entrance',
-    category: 'temple',
-    categoryLabel: 'Temple & Darshan',
-    caption: 'Adya Jyotirlinga Uttar Mahadwar adorned with fresh marigold garlands reading Har Har Mahadev.',
-    alt: 'Main stone entrance of Adya Jyotirlinga Shri Trimbakeshwar Mandir decorated with orange and yellow marigold garlands',
+    id: 'gallery-1',
+    src: '/assets/aistudio/image_39e9b5fd.png',
+    alt: 'Shri Trimbakeshwar Mandir entrance decorated with marigold garlands',
   },
   {
-    id: 'jyotirlinga-darshan',
-    src: '/assets/aistudio/IMG-20260714-WA0003.jpg_18e5e75b.jpeg',
-    title: 'Trimbakeshwar Jyotirlinga Shringar',
-    category: 'temple',
-    categoryLabel: 'Temple & Darshan',
-    caption: 'Sacred Jyotirlinga decorated with silver mukut, bilva leaves, marigold garlands, and brass aarti lamps.',
-    alt: 'Trimbakeshwar Jyotirlinga adorned with silver crown, marigold garlands, bilva leaves, and brass oil lamps',
+    id: 'gallery-2',
+    src: '/assets/aistudio/image_6054f6d2.png',
+    alt: 'Rudra, Navgraha, Kaal Sarp Yog, Shodashmatrika, and Ganesh Mandal puja setup',
   },
   {
-    id: 'trishul-temple-courtyard',
-    src: '/assets/aistudio/Screenshot_20261007_195254_Instagram.jpg_7c3cd2bf.jpeg',
-    title: 'Temple Shikhara & Trishul Stambha',
-    category: 'temple',
-    categoryLabel: 'Temple & Darshan',
-    caption: 'Ancient carved black-basalt temple architecture with the ceremonial Trishul and Damaru in the courtyard.',
-    alt: 'Carved black stone exterior of Trimbakeshwar Temple with a traditional painted Trishul and Damaru pillar in front',
+    id: 'gallery-3',
+    src: '/assets/aistudio/image_c0892e9c.png',
+    alt: 'Vedic puja altar with framed deities, copper kalash vessels, and marigold garlands',
   },
   {
-    id: 'mandap-kaal-sarp-vidhi',
-    src: '/assets/aistudio/20260814_093310_1d9b9bfb.jpg',
-    title: 'Kaal Sarp Yog & Ganesh Mandal',
-    category: 'ceremony',
-    categoryLabel: 'Puja Ceremonies',
-    caption: 'Vedic mandap setup featuring Kaal Sarp Yog Mandal, Shodashmatrika Mandal, and Ganesh Mandal with devotees.',
-    alt: 'Pandit guiding devotees in front of traditional Kaal Sarp Yog, Shodashmatrika, and Ganesh Mandal altars',
+    id: 'gallery-4',
+    src: '/assets/aistudio/image_be65d6d1.png',
+    alt: 'Devotee performing puja at decorated five-deity Vedic altar with Shivling and copper kalash',
   },
   {
-    id: 'kalash-navgraha-sankalp',
-    src: '/assets/aistudio/20260812_102937_b3d296cb.jpg',
-    title: 'Kalash Sthapana & Navgraha Altar',
-    category: 'ceremony',
-    categoryLabel: 'Puja Ceremonies',
-    caption: 'Copper kalash pots with mango leaves, coconut, and Navgraha mandala prepared for Vedic Sankalp.',
-    alt: 'Devotees performing puja beside copper kalash vessels, lit brass diya, and Navgraha mandala setup',
+    id: 'gallery-5',
+    src: '/assets/aistudio/image_14ad963d.png',
+    alt: 'Traditional puja altar decorated with orange gerbera flowers, white blossoms, and marigold offerings',
   },
   {
-    id: 'pandit-devotee-ritual',
-    src: '/assets/aistudio/20260614_125035_2bf28efa.jpg',
-    title: 'Vedic Mantra & Sankalp Vidhi',
-    category: 'ceremony',
-    categoryLabel: 'Puja Ceremonies',
-    caption: 'Guided puja ceremony with devotees seated before the sacred deity frames and copper offerings.',
-    alt: 'Pandit Ji in yellow and maroon ceremonial attire conducting Vedic rituals with devotees at the altar',
+    id: 'gallery-6',
+    src: '/assets/aistudio/image_462f9a25.png',
+    alt: 'Pandit Ji guiding a couple during a Vedic ceremony with decorated kalash pots and mandalas',
   },
   {
-    id: 'silver-nag-marigold-thali',
-    src: '/assets/aistudio/20260614_123521_ab510fbd.jpg',
-    title: 'Nag Devata Silver Offerings',
-    category: 'offerings',
-    categoryLabel: 'Nag & Kalash Offerings',
-    caption: 'Traditional silver Nag idols arranged over akshata rice grains and circled with yellow marigolds.',
-    alt: 'Silver Nag serpent idols arranged on rice grains bordered by fresh yellow marigold flowers on a puja thali',
-  },
-  {
-    id: 'rahu-ketu-silver-plates',
-    src: '/assets/aistudio/20260818_151655_5b25ad48.jpg',
-    title: 'Rahu-Ketu & Nag Samagri Thali',
-    category: 'offerings',
-    categoryLabel: 'Nag & Kalash Offerings',
-    caption: 'Silver Nag idols and engraved Rahu-Ketu plates arranged among marigolds, rose petals, and white blossoms.',
-    alt: 'Silver Nag figures and engraved plates nestled inside yellow marigold, rose petals, and white blossoms',
-  },
-  {
-    id: 'silver-nag-magenta-petals',
-    src: '/assets/aistudio/20260711_154315_7ddf2acb.jpg',
-    title: 'Kaal Sarp Shanti Thali Preparation',
-    category: 'offerings',
-    categoryLabel: 'Nag & Kalash Offerings',
-    caption: 'Ceremonial silver Nag offerings arranged with purple flower petals and akshata for Dosh Shanti.',
-    alt: 'Puja thali containing silver Nag offerings arranged around magenta flower petals and white rice grains',
-  },
-  {
-    id: 'brass-thali-nag-offerings',
-    src: '/assets/aistudio/20261121_114050_6b56c258.jpg',
-    title: 'Brass Thali Floral Archana',
-    category: 'offerings',
-    categoryLabel: 'Nag & Kalash Offerings',
-    caption: 'Silver Nag idols placed upright in a gleaming brass puja thali filled with pink and white petals.',
-    alt: 'Brass puja thali filled with pink and white flower petals and upright silver Nag offerings',
+    id: 'gallery-7',
+    src: '/assets/aistudio/image_4be3ec89.png',
+    alt: 'Vedic puja mandap with Om Namah Shivaya wall inscription, brass idols, and yellow marigolds',
   },
 ];
-

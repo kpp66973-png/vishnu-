@@ -18,7 +18,7 @@ const FILTER_TABS: { id: PujaCategory; label: string }[] = [
   { id: 'all', label: 'All Pujas' },
   { id: 'dosh', label: 'Dosh Shanti' },
   { id: 'pitru', label: 'Pitru & Shraddha' },
-  { id: 'abhishek', label: 'Abhishek & Jaap' },
+  { id: 'abhishek', label: 'Jaap & Graha' },
 ];
 
 export function ServicesSection({ onSelectPujaForEnquiry }: ServicesSectionProps) {
@@ -83,12 +83,12 @@ export function ServicesSection({ onSelectPujaForEnquiry }: ServicesSectionProps
 
         {featuredService && (
           <article className="mb-6 bg-[#FFFFFF] rounded-xl border border-[#E5DCCB] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-6 min-h-[260px] lg:min-h-[320px]">
+            <div className="lg:col-span-6 min-h-[260px] lg:min-h-[320px] bg-[#240E08]">
               <ResilientImage
-                src={GENERATED_IMAGES.havanFire}
-                alt="Traditional Vedic Havan fire ritual inside a carved stone temple mandap"
+                src={featuredService.image || GENERATED_IMAGES.havanFire}
+                alt={featuredService.imageAlt || featuredService.title}
                 className="w-full h-full object-cover"
-                fallbackLabel="Vedic Havan Ritual"
+                fallbackLabel={featuredService.title}
               />
             </div>
 

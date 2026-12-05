@@ -1,23 +1,71 @@
+import { useEffect, useState } from 'react';
 import { ArrowRight, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { EXTERNAL_LINKS, GENERATED_IMAGES } from '../data/pujaData';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { EXTERNAL_LINKS, HERO_SLIDES } from '../data/pujaData';
 import { ResilientImage } from './ResilientImage';
 
+const FLIP_INTERVAL_MS = 4500;
+
 export function Hero() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, FLIP_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const currentSlide = HERO_SLIDES[activeIndex];
+
   return (
     <section
       id="home"
-      className="relative min-h-[580px] lg:min-h-[640px] flex items-center bg-[#1F0B06] text-[#FAF7F2] overflow-hidden"
+      className="relative min-h-[580px] lg:min-h-[640px] flex items-center bg-[#190804] text-[#FAF7F2] overflow-hidden"
     >
-      <div className="absolute inset-0">
-        <ResilientImage
-          src={GENERATED_IMAGES.heroTemple}
-          alt="Ancient carved stone temple courtyard in Trimbakeshwar lit by brass oil lamps at dawn"
-          className="w-full h-full object-cover object-center"
-          fallbackLabel="Trimbakeshwar Temple Courtyard"
+      <div className="absolute inset-0 [perspective:1400px] bg-[#190804]">
+        <AnimatePresence mode="sync" initial={false}>
+          <motion.div
+            key={currentSlide.src}
+            initial={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, rotateY: 90, scale: 1.04 }
+            }
+            animate={
+              prefersReducedMotion
+                ? { opacity: 1 }
+                : { opacity: 1, rotateY: 0, scale: 1 }
+            }
+            exit={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, rotateY: -90, scale: 0.96 }
+            }
+            transition={{
+              duration: prefersReducedMotion ? 0.3 : 0.9,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="absolute inset-0 [backface-visibility:hidden] will-change-transform"
+          >
+            <ResilientImage
+              src={currentSlide.src}
+              alt={currentSlide.alt}
+              className={`w-full h-full object-cover ${currentSlide.objectPosition}`}
+              fallbackLabel={currentSlide.label}
+            />
+          </motion.div>
+        </AnimatePresence>
+
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#190804]/92 via-[#190804]/76 to-[#190804]/40 pointer-events-none"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#190804]/92 via-[#190804]/78 to-[#190804]/45"
+          className="absolute inset-0 bg-gradient-to-t from-[#190804]/65 via-transparent to-[#190804]/30 pointer-events-none"
         />
       </div>
 
@@ -83,6 +131,34 @@ export function Hero() {
               <span>View Trimbakeshwar Temple Location on Google Maps</span>
             </a>
           </div>
+        </div>
+
+        <div
+          className="mt-10 flex items-center gap-2"
+          role="tablist"
+          aria-label="Hero background images"
+        >
+          {HERO_SLIDES.map((slide, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={slide.src}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`Show ${slide.label}`}
+                onClick={() => setActiveIndex(index)}
+                className={`h-1.5 rounded-sm transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B552] ${
+                  isActive
+                    ? 'w-10 bg-[#E5B552]'
+                    : 'w-5 bg-[#FAF7F2]/35 hover:bg-[#FAF7F2]/65'
+                }`}
+              />
+            );
+          })}
+          <span className="ml-2 text-xs text-[#E3D3BD] tabular-nums">
+            0{activeIndex + 1} / 0{HERO_SLIDES.length} · {currentSlide.label}
+          </span>
         </div>
       </div>
     </section>

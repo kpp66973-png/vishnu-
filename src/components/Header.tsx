@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
-  { href: '#about', label: 'About' },
+  { href: '#home', label: 'Home' },
   { href: '#services', label: 'Puja Services' },
-  { href: '#vidhi', label: 'Puja Vidhi' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#video', label: 'Video' },
 ];
